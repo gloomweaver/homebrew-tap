@@ -4,12 +4,15 @@ class Shsc < Formula
   license all_of: ["MIT", "BSD-3-Clause"]
 
   # `update.sh` changes the versions and checksums.
-  if Hardware::CPU.arm?
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.1.0/shsc-0.1.0-linux-arm64.tar.gz"
-    sha256 "8a43bc21bac42a2024dc7dba6a1946696161526eaff338853aec94408817e826"
+  if OS.mac?
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.0/shsc-0.2.0-macos-arm64.tar.gz"
+    sha256 "34c3ac9ae9640c9bbb75f6594cd6dda04e19809e82fc851f4d75d42a229a0c2c"
+  elsif Hardware::CPU.arm?
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.0/shsc-0.2.0-linux-arm64.tar.gz"
+    sha256 "132f71f08da32dcaf6688a012b5d0e9f7a687e2a895e2fbba7006890cfbfd28d"
   else
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.1.0/shsc-0.1.0-linux-x86_64.tar.gz"
-    sha256 "b7b2aeee48890c73ae6683c82d75331c0b789b0df4635e727fb4e56e5b897af4"
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.0/shsc-0.2.0-linux-x86_64.tar.gz"
+    sha256 "0fd6fd7c6bbe426f746e372829dc5200f8299730a1696b4b19489e4bb8e7feb7"
   end
 
   livecheck do
@@ -17,17 +20,28 @@ class Shsc < Formula
     strategy :github_latest
   end
 
-  depends_on :linux # macOS comes with the next version
-  # clang 20 or later compiles optimized builds and reads C headers.
-  depends_on "llvm"
+  # clang compiles optimized builds and reads C headers. On macOS the one of the
+  # Command Line Tools does, which Homebrew needs too.
+  on_macos do
+    depends_on arch: :arm64
+    depends_on macos: :sequoia
+  end
+
+  on_linux do
+    depends_on "llvm"
+  end
 
   def install
     # The program finds its library next to itself, and is the prompt when it is
     # started as `shsci`.
     libexec.install "shsc", "shsci", "lib"
-    clang = formula_opt_bin("llvm")/"clang"
-    %w[shsc shsci].each do |name|
-      (bin/name).write_env_script libexec/name, SHSC_CC: "${SHSC_CC:-#{clang}}"
+    if OS.mac?
+      bin.install_symlink libexec/"shsc", libexec/"shsci"
+    else
+      clang = formula_opt_bin("llvm")/"clang"
+      %w[shsc shsci].each do |name|
+        (bin/name).write_env_script libexec/name, SHSC_CC: "${SHSC_CC:-#{clang}}"
+      end
     end
     doc.install Dir["docs/*.md"]
   end

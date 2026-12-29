@@ -8,23 +8,25 @@ Homebrew formulae by gloomweaver.
 
 ## Install
 
-Homebrew only loads formulae of taps you trust, so tell it once:
+Homebrew only loads formulae you trust, so tell it once:
 
 ```bash
-brew tap gloomweaver/tap && brew trust gloomweaver/tap
+brew tap gloomweaver/tap && brew trust --formula gloomweaver/tap/shsc
 ```
 
 ```bash
-brew install shsc
+brew install gloomweaver/tap/shsc
 ```
 
-This downloads a ready-made program for Linux on ARM64 or x86-64. **macOS is not
-supported yet**: Homebrew says so and stops. It comes with the next version, for Macs
-with Apple silicon only.
+This downloads a ready-made program, for:
 
-shsc needs a C compiler (`cc`) and the C headers of the system when it runs. Homebrew also
-installs LLVM, whose clang makes the optimized builds (`shsc build -O`). To use another
-clang, 20 or later, set `SHSC_CC` to its path.
+- **macOS** on Apple silicon, version 15 or later. shsc uses the C compiler and headers
+  of the Command Line Tools: `xcode-select --install`. Not for Macs with Intel processors.
+- **Linux** on ARM64 or x86-64. shsc needs a C compiler (`cc`) and the C headers of the
+  system. Homebrew also installs LLVM, whose clang makes the optimized builds
+  (`shsc build -O`).
+
+To use another clang, 20 or later, set `SHSC_CC` to its path.
 
 Update with:
 
@@ -48,7 +50,7 @@ For now by hand, once a release of shsc is out. This takes the checksums from th
 and writes them into `Formula/shsc.rb`:
 
 ```bash
-./update.sh 0.2.0 && git commit -am "shsc 0.2.0" && git push
+./update.sh 0.3.0 && git commit -am "shsc 0.3.0" && git push
 ```
 
 How a release is made is in
