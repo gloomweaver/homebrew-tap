@@ -1,34 +1,34 @@
 class Shsc < Formula
   desc "Fast Haskell compiler with a prompt, packages, formatter and language server"
   homepage "https://github.com/gloomweaver/shsc"
-  url "https://github.com/gloomweaver/shsc.git",
-      tag:      "v0.1.0",
-      revision: "5f2e66d4b1de05c4daee3afa1f9a4a0cc9bdf389"
   license all_of: ["MIT", "BSD-3-Clause"]
-  head "https://github.com/gloomweaver/shsc.git", branch: "main"
 
-  livecheck do
-    url :stable
-    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  # `update.sh` changes the versions and checksums.
+  if Hardware::CPU.arm?
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.1.0/shsc-0.1.0-linux-arm64.tar.gz"
+    sha256 "8a43bc21bac42a2024dc7dba6a1946696161526eaff338853aec94408817e826"
+  else
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.1.0/shsc-0.1.0-linux-x86_64.tar.gz"
+    sha256 "b7b2aeee48890c73ae6683c82d75331c0b789b0df4635e727fb4e56e5b897af4"
   end
 
-  depends_on "rust" => :build
-  depends_on :linux # shsc does not make programs for macOS yet
+  livecheck do
+    url :homepage
+    strategy :github_latest
+  end
+
+  depends_on :linux # macOS comes with the next version
   # clang 20 or later compiles optimized builds and reads C headers.
   depends_on "llvm"
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/shsc", root: buildpath/"out")
-
     # The program finds its library next to itself, and is the prompt when it is
     # started as `shsci`.
-    libexec.install "out/bin/shsc", "lib"
-    libexec.install_symlink "shsc" => "shsci"
+    libexec.install "shsc", "shsci", "lib"
     clang = formula_opt_bin("llvm")/"clang"
     %w[shsc shsci].each do |name|
       (bin/name).write_env_script libexec/name, SHSC_CC: "${SHSC_CC:-#{clang}}"
     end
-
     doc.install Dir["docs/*.md"]
   end
 
@@ -42,7 +42,7 @@ class Shsc < Formula
       main = print (M.toList (M.fromListWith (+) [(even n, n) | n <- [1 .. 10 :: Int]]))
     HASKELL
     want = "[(False,25),(True,30)]\n"
-    assert_match build.head? ? "shsc" : version.to_s, shell_output("#{bin}/shsc --version")
+    assert_match version.to_s, shell_output("#{bin}/shsc --version")
     assert_equal want, shell_output("#{bin}/shsc run hello.hs")
     system bin/"shsc", "build", "-O", "hello.hs", "-o", "hello"
     assert_equal want, shell_output("./hello")

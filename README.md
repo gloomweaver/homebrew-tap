@@ -18,11 +18,13 @@ brew tap gloomweaver/tap && brew trust gloomweaver/tap
 brew install shsc
 ```
 
-shsc runs on Linux for now, and is tested on ARM64 only. Homebrew refuses to install it on macOS, because shsc
-cannot make macOS programs yet. It is built from source, which takes about two
-minutes, and needs a C compiler and the C headers of the system at run time.
-Homebrew also installs LLVM, whose clang makes the optimized builds (`shsc build -O`).
-To use another clang, 20 or later, set `SHSC_CC` to its path.
+This downloads a ready-made program for Linux on ARM64 or x86-64. **macOS is not
+supported yet**: Homebrew says so and stops. It comes with the next version, for Macs
+with Apple silicon only.
+
+shsc needs a C compiler (`cc`) and the C headers of the system when it runs. Homebrew also
+installs LLVM, whose clang makes the optimized builds (`shsc build -O`). To use another
+clang, 20 or later, set `SHSC_CC` to its path.
 
 Update with:
 
@@ -42,10 +44,12 @@ It starts the language server of the installed `shsc`.
 
 ## New versions
 
-For now by hand. The steps for a release of shsc, with the extension and this tap, are
-in [docs/release.md](https://github.com/gloomweaver/shsc/blob/main/docs/release.md).
-The one for the tap writes a tag and its commit into `Formula/shsc.rb`:
+For now by hand, once a release of shsc is out. This takes the checksums from the release
+and writes them into `Formula/shsc.rb`:
 
 ```bash
-brew bump-formula-pr --write-only --commit --tag=v0.2.0 --revision=COMMIT gloomweaver/tap/shsc
+./update.sh 0.2.0 && git commit -am "shsc 0.2.0" && git push
 ```
+
+How a release is made is in
+[docs/release.md](https://github.com/gloomweaver/shsc/blob/main/docs/release.md).
