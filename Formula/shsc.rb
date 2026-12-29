@@ -5,14 +5,14 @@ class Shsc < Formula
 
   # `update.sh` changes the versions and checksums.
   if OS.mac?
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.3/shsc-0.2.3-macos-arm64.tar.gz"
-    sha256 "278bccd0a212cc24f856ef32604817f0497b12d819d8b6873d8821df8ef4038c"
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.4/shsc-0.2.4-macos-arm64.tar.gz"
+    sha256 "d30d38216b7beaa226f8e821045e237c1e712ecde36eabc0801fcec3218ab17f"
   elsif Hardware::CPU.arm?
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.3/shsc-0.2.3-linux-arm64.tar.gz"
-    sha256 "deef16c6d8ea376bfc5af9846d60fda528cb15e255fd84ac0476a4ecdb0f0a55"
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.4/shsc-0.2.4-linux-arm64.tar.gz"
+    sha256 "3a1188b86a658ad348d39faf143e9de6c12ebf04f5a6cde361af204aebd19431"
   else
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.3/shsc-0.2.3-linux-x86_64.tar.gz"
-    sha256 "f23bce1e3dc4997480fe57890e04797d2244656b43ff362285f74dc09d4da66f"
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.2.4/shsc-0.2.4-linux-x86_64.tar.gz"
+    sha256 "e31ee21e22d57dee4d2a9ff5bdeea10aa0d4b1a6531a408176d7788cf96c9018"
   end
 
   livecheck do
@@ -44,6 +44,7 @@ class Shsc < Formula
       end
     end
     doc.install Dir["docs/*.md"]
+    pkgshare.install "nvim"
   end
 
   test do
