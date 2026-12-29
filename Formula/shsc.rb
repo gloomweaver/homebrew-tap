@@ -42,7 +42,7 @@ class Shsc < Formula
       main = print (M.toList (M.fromListWith (+) [(even n, n) | n <- [1 .. 10 :: Int]]))
     HASKELL
     want = "[(False,25),(True,30)]\n"
-    assert_match version.to_s, shell_output("#{bin}/shsc --version")
+    assert_match build.head? ? "shsc" : version.to_s, shell_output("#{bin}/shsc --version")
     assert_equal want, shell_output("#{bin}/shsc run hello.hs")
     system bin/"shsc", "build", "-O", "hello.hs", "-o", "hello"
     assert_equal want, shell_output("./hello")
