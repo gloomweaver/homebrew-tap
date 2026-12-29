@@ -5,14 +5,14 @@ class Shsc < Formula
 
   # `update.sh` changes the versions and checksums.
   if OS.mac?
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.3.1/shsc-0.3.1-macos-arm64.tar.gz"
-    sha256 "8d5c12eeca42adc0e2e627aa79831f7d9e7eb9eab02992a0ceabca6ae7866039"
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.3.2/shsc-0.3.2-macos-arm64.tar.gz"
+    sha256 "54e95bc0f3c4990009da5a256f642ead609d2e852cdf4dd2338a027a8b4f409b"
   elsif Hardware::CPU.arm?
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.3.1/shsc-0.3.1-linux-arm64.tar.gz"
-    sha256 "26686b6ccd144c0f8e14c5467f8f28ef6641188933837d47800e160cd6c8c2f6"
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.3.2/shsc-0.3.2-linux-arm64.tar.gz"
+    sha256 "08fa9687f336a0b2736063017c47b5e6743ebc15e736d80ba0a7a747b600ab43"
   else
-    url "https://github.com/gloomweaver/shsc/releases/download/v0.3.1/shsc-0.3.1-linux-x86_64.tar.gz"
-    sha256 "617a6b82074fa318bdff848cfd2290c5aa26310b1d23ef2498f1d9ae63af8f65"
+    url "https://github.com/gloomweaver/shsc/releases/download/v0.3.2/shsc-0.3.2-linux-x86_64.tar.gz"
+    sha256 "a886b3625a2274152f9e2d1b77c115f67c29e78ccb03760e7c2d697aee45658b"
   end
 
   livecheck do
