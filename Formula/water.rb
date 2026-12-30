@@ -4,15 +4,16 @@ class Water < Formula
 
   # `update-water.sh` changes the versions and checksums.
   if OS.mac?
-    url "https://github.com/gloomweaver/water/releases/download/v0.3.0/water-0.3.0-macos-arm64.tar.gz"
-    sha256 "1326ef9332bc6314e0cbebf3474a47bcaf526751ec9da7501425ee5f034c76e3"
+    url "https://github.com/gloomweaver/water/releases/download/v0.4.0/water-0.4.0-macos-arm64.tar.gz"
+    sha256 "e5b9c7066fcf4cf84c206115d2454c65c8ea0c9dd9530998d0802bf6de9cd8eb"
   elsif Hardware::CPU.arm?
-    url "https://github.com/gloomweaver/water/releases/download/v0.3.0/water-0.3.0-linux-arm64.tar.gz"
-    sha256 "716f26adb8c6705d7822cd49cf8165e076c12d77adfacf6743c66c34dae49b0f"
+    url "https://github.com/gloomweaver/water/releases/download/v0.4.0/water-0.4.0-linux-arm64.tar.gz"
+    sha256 "57509bdc3abfc12f3b2a01eb760c4939b540c2fa1fd338a8af972679aed0fb39"
   else
-    url "https://github.com/gloomweaver/water/releases/download/v0.3.0/water-0.3.0-linux-x86-64.tar.gz"
-    sha256 "a551e00bcff1109382799dd2ca0a777c694ade9cd06bbd15bf5dd02076fff618"
+    url "https://github.com/gloomweaver/water/releases/download/v0.4.0/water-0.4.0-linux-x86-64.tar.gz"
+    sha256 "4b3faae56c6e35280803698ac2788ada85fb2174c39716d0ca51455d931c4d1c"
   end
+  license all_of: ["MIT", "MIT-0"]
 
   livecheck do
     url :homepage
@@ -33,7 +34,7 @@ class Water < Formula
     # The compiler finds its backend next to itself, and what programs with `eval` need.
     libexec.install "water", "water-cranelift", "libwater_eval.a", "libwater_jit.a"
     bin.install_symlink libexec/"water"
-    doc.install "SECURITY.md"
+    doc.install "SECURITY.md", "licenses.txt"
   end
 
   def caveats
