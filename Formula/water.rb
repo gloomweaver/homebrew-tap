@@ -4,14 +4,14 @@ class Water < Formula
 
   # `update-water.sh` changes the versions and checksums.
   if OS.mac?
-    url "https://github.com/gloomweaver/water/releases/download/v0.2.0/water-0.2.0-macos-arm64.tar.gz"
-    sha256 "0629e47a92e8a309ad72f449a0c38a768a97489f138375574d5fb946f9d84180"
+    url "https://github.com/gloomweaver/water/releases/download/v0.3.0/water-0.3.0-macos-arm64.tar.gz"
+    sha256 "1326ef9332bc6314e0cbebf3474a47bcaf526751ec9da7501425ee5f034c76e3"
   elsif Hardware::CPU.arm?
-    url "https://github.com/gloomweaver/water/releases/download/v0.2.0/water-0.2.0-linux-arm64.tar.gz"
-    sha256 "698849873a28025e19a8256ffde413984979f8f27e98301ccc7fc3b47bab08d4"
+    url "https://github.com/gloomweaver/water/releases/download/v0.3.0/water-0.3.0-linux-arm64.tar.gz"
+    sha256 "716f26adb8c6705d7822cd49cf8165e076c12d77adfacf6743c66c34dae49b0f"
   else
-    url "https://github.com/gloomweaver/water/releases/download/v0.2.0/water-0.2.0-linux-x86-64.tar.gz"
-    sha256 "85a51d6d94037b1a9e0feb67e07cf8a49b7fdc9b3457877223b467f906279fa6"
+    url "https://github.com/gloomweaver/water/releases/download/v0.3.0/water-0.3.0-linux-x86-64.tar.gz"
+    sha256 "a551e00bcff1109382799dd2ca0a777c694ade9cd06bbd15bf5dd02076fff618"
   end
 
   livecheck do
@@ -30,8 +30,8 @@ class Water < Formula
     if OS.linux? && OS::Linux::Glibc.system_version < "2.39"
       odie "Water needs glibc 2.39 or later, such as in Ubuntu 24.04. This system has #{OS::Linux::Glibc.system_version}."
     end
-    # The compiler finds its backend next to itself.
-    libexec.install "water", "water-cranelift"
+    # The compiler finds its backend next to itself, and what programs with `eval` need.
+    libexec.install "water", "water-cranelift", "libwater_eval.a", "libwater_jit.a"
     bin.install_symlink libexec/"water"
     doc.install "SECURITY.md"
   end
@@ -49,7 +49,7 @@ class Water < Formula
   test do
     ENV["XDG_CACHE_HOME"] = testpath/"cache"
     (testpath/"hello.water").write <<~WATER
-      fn main(io: cap Io):
+      fn main(io: cap Stdio):
         io.print("Hello, world!")
     WATER
     assert_match version.to_s, shell_output("#{bin}/water --version")
