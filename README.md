@@ -6,6 +6,10 @@ Homebrew formulae by gloomweaver.
 | --- | --- |
 | `shsc` | [Slop Haskell Compiler](https://github.com/gloomweaver/shsc): the compiler, its prompt `shsci`, packages, formatter, linter and language server |
 | `shsc@0.3.7` and so on | that version of it, from 0.3.7 on |
+| `water` | [Water](https://github.com/gloomweaver/water): the compiler of a small programming language |
+| `water@0.1.0` and so on | that version of it, from 0.1.0 on |
+
+[Water](#water) has its own section; the ones before it are about shsc.
 
 ## Install
 
@@ -67,6 +71,36 @@ code --install-extension shsc.vsix
 
 It starts the language server of the installed `shsc`.
 
+## Water
+
+```bash
+brew tap gloomweaver/tap && brew trust --formula gloomweaver/tap/water
+```
+
+```bash
+brew install gloomweaver/tap/water
+```
+
+This downloads a ready-made program, for:
+
+- **macOS** on Apple silicon, version 14 or later. Not for Macs with Intel processors.
+- **Linux** on ARM64 or x86-64, with glibc 2.39 or later, such as Ubuntu 24.04. Water links
+  programs with the C compiler of the system: `sudo apt install gcc`. If `clang` is installed
+  too, `water build --release` makes faster programs.
+
+`water` is always the newest version. Each version also has a formula of its own that stays:
+
+```bash
+brew trust --formula gloomweaver/tap/water@0.1.0 && brew install gloomweaver/tap/water@0.1.0
+```
+
+It can be installed together with `water`. Start it as
+`$(brew --prefix)/opt/water@0.1.0/bin/water`, or make it the one that `water` starts:
+
+```bash
+brew unlink water; brew link water@0.1.0
+```
+
 ## New versions
 
 For now by hand, once a release of shsc is out. This takes the checksums from the release
@@ -79,3 +113,9 @@ earlier versions stay as they are:
 
 How a release is made is in
 [docs/release.md](https://github.com/gloomweaver/shsc/blob/main/docs/release.md).
+
+The same for Water, once its release is out:
+
+```bash
+./update-water.sh 0.2.0 && git add Formula && git commit -m "water 0.2.0" && git push
+```
