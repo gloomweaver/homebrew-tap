@@ -4,14 +4,14 @@ class Water < Formula
 
   # `update-water.sh` changes the versions and checksums.
   if OS.mac?
-    url "https://github.com/gloomweaver/water/releases/download/v0.1.0/water-0.1.0-macos-arm64.tar.gz"
-    sha256 "befa74034a185ef14659b34dc12a5ea62cddfadb8ae05107255ecc307ab2e7bd"
+    url "https://github.com/gloomweaver/water/releases/download/v0.2.0/water-0.2.0-macos-arm64.tar.gz"
+    sha256 "0629e47a92e8a309ad72f449a0c38a768a97489f138375574d5fb946f9d84180"
   elsif Hardware::CPU.arm?
-    url "https://github.com/gloomweaver/water/releases/download/v0.1.0/water-0.1.0-linux-arm64.tar.gz"
-    sha256 "a86abd8ad2b8795ae7e97a808dcbf85f2466c1a47de46bdf5f1a0326de6c9e68"
+    url "https://github.com/gloomweaver/water/releases/download/v0.2.0/water-0.2.0-linux-arm64.tar.gz"
+    sha256 "698849873a28025e19a8256ffde413984979f8f27e98301ccc7fc3b47bab08d4"
   else
-    url "https://github.com/gloomweaver/water/releases/download/v0.1.0/water-0.1.0-linux-x86-64.tar.gz"
-    sha256 "53ee8e1e5864dd4009eb9cd417b7f1bab9f9a96c0e39b37fc57114faabc201fb"
+    url "https://github.com/gloomweaver/water/releases/download/v0.2.0/water-0.2.0-linux-x86-64.tar.gz"
+    sha256 "85a51d6d94037b1a9e0feb67e07cf8a49b7fdc9b3457877223b467f906279fa6"
   end
 
   livecheck do

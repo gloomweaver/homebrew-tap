@@ -101,6 +101,14 @@ It can be installed together with `water`. Start it as
 brew unlink water; brew link water@0.1.0
 ```
 
+For VS Code, download `water.vsix` from the [latest release](https://github.com/gloomweaver/water/releases/latest), then:
+
+```bash
+code --install-extension water.vsix
+```
+
+It needs `water` 0.2.0 or later.
+
 ## New versions
 
 For now by hand, once a release of shsc is out. This takes the checksums from the release
@@ -117,5 +125,5 @@ How a release is made is in
 The same for Water, once its release is out:
 
 ```bash
-./update-water.sh 0.2.0 && git add Formula && git commit -m "water 0.2.0" && git push
+./update-water.sh 0.3.0 && git add Formula && git commit -m "water 0.3.0" && git push
 ```
